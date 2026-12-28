@@ -6,12 +6,16 @@ SECRET_KEY = "replace-before-deployment-with-a-secure-random-secret"
 
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    "portfolio-rcrd0jrav-delala.vercel.app",
-    ".vercel.app",
-    "127.0.0.1",
-    "localhost",
-]
+import os
+
+ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS",
+    ".vercel.app,127.0.0.1,localhost"
+).split(",")
+
+# Ensure the wildcard is always present for Vercel subdomains
+if ".vercel.app" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".vercel.app")
 
 CSRF_TRUSTED_ORIGINS = [
     "https://portfolio-rcrd0jrav-delala.vercel.app",
