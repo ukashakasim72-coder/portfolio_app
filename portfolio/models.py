@@ -3,7 +3,10 @@ from django.utils.text import slugify
 
 class Profile(models.Model):
     name=models.CharField(max_length=120,default="Your Name")
-    headline=models.CharField(max_length=220,default="Backend Developer | Biomedical Engineer")
+    headline=models.CharField(
+        max_length=320,
+        default="Python Backend Developer | Django | PostgreSQL | REST API | FastAPI | Flask | Git & GitHub | Deployment on 7 Servers | DSA & Algorithm | C++ | JavaScript | Biomedical Engineer"
+    )
     intro=models.TextField(blank=True)
     biography=models.TextField(blank=True)
     email=models.EmailField(blank=True)
@@ -69,3 +72,4 @@ class ContactMessage(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     read=models.BooleanField(default=False)
     def __str__(self): return f"{self.name} — {self.subject}"
+

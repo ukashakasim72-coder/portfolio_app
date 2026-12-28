@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -6,19 +7,16 @@ SECRET_KEY = "replace-before-deployment-with-a-secure-random-secret"
 
 DEBUG = True
 
-import os
-
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
     ".vercel.app,127.0.0.1,localhost"
 ).split(",")
 
-# Ensure the wildcard is always present for Vercel subdomains
 if ".vercel.app" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(".vercel.app")
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://portfolio-rcrd0jrav-delala.vercel.app",
+    "https://portfolio-app-r84n.vercel.app",
     "https://*.vercel.app",
 ]
 
@@ -69,26 +67,15 @@ DATABASES = {
 }
 
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "Africa/Addis_Ababa"
-
 USE_I18N = True
-
 USE_TZ = True
 
 STATIC_URL = "/static/"
@@ -99,3 +86,5 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
