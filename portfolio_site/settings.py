@@ -9,14 +9,14 @@ DEBUG = True
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    ".vercel.app,127.0.0.1,localhost"
+    "ukashakasim.vercel.app,.vercel.app,127.0.0.1,localhost"
 ).split(",")
 
 if ".vercel.app" not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(".vercel.app")
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://portfolio-app-r84n.vercel.app",
+    "https://ukashakasim.vercel.app",
     "https://*.vercel.app",
 ]
 
@@ -86,5 +86,4 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
 
