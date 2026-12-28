@@ -7,13 +7,13 @@ SECRET_KEY = "replace-before-deployment-with-a-secure-random-secret"
 
 DEBUG = True
 
-ALLOWED_HOSTS = os.environ.get(
-    "ALLOWED_HOSTS",
-    "ukashakasim.vercel.app,.vercel.app,127.0.0.1,localhost"
-).split(",")
-
-if ".vercel.app" not in ALLOWED_HOSTS:
-    ALLOWED_HOSTS.append(".vercel.app")
+ALLOWED_HOSTS = [
+    "ukashakasim.vercel.app",
+    ".vercel.app",
+    "portfolio-nqgxjp6fi-delala.vercel.app",
+    "127.0.0.1",
+    "localhost",
+]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://ukashakasim.vercel.app",
